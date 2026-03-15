@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login GreenDayeuh</title>
+
+<style>
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#0f5132,#2c7452,#8ca89c);
+    font-family:Segoe UI,sans-serif;
+}
+
+.box{
+    width:350px;
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+p{
+    text-align:center;
+    color:#777;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#265a39;
+    color:white;
+    font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Greendayeuh</h2>
+    <p>Login sebagai user</p>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login(){
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    if(username==="" || password===""){
+        alert("Lengkapi data");
+        return;
+    }
+
+    localStorage.setItem("login","true");
+    localStorage.setItem("username", username);
+
+    window.location.href="homepage.html";
+}
+const form = document.getElementById("formLogin");
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const user = JSON.parse(localStorage.getItem("userAccount"));
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  if(!user || email !== user.email || password !== user.password){
+    alert("Email atau password salah");
+    return;
+  }
+
+  localStorage.setItem("login", "true");
+
+  window.location.href = "homepage.html";
+});
+
+</script>
+
+</body>
+</html>
